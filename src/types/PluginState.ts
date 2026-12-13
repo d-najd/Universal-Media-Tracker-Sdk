@@ -1,0 +1,36 @@
+import PluginConfig from "./PluginConfig"
+
+type PluginState =
+	| (PluginConfig & {
+			readonly loadedStatus: "loaded" | "stored-pending"
+			/**
+			 * Whether the plugin is enabled or disabled
+			 */
+			readonly status: "enabled" | "disabled"
+			readonly url: string
+			/**
+			 * ID of the handler this was loaded with
+			 */
+			readonly handlerId: string
+			/**
+			 * ID of the plugin that loaded this plugin
+			 * Planned to be used with plugin-factory to warn the user if the factory is
+			 * removed
+			 */
+			readonly handlerPluginId: string
+			readonly loadedFrom: "plugin-factory" | "plugin-source"
+			/**
+			 * Pre-computed based on what handlers are in the plugin, or user defined in {PluginConfig}
+			 *
+			 * @example if there is plugin factory plugin and if priority is not set then it should be -20000
+			 */
+			readonly priority: number
+	  })
+	| {
+			readonly loadedStatus: "error"
+			readonly url?: string
+			readonly id?: string
+			readonly error: Error
+	  }
+
+export default PluginState
