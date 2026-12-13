@@ -24,7 +24,7 @@ export default interface DirStorage {
 	list(
 		path: string,
 		options?: Partial<DirStorageOptions>,
-	): Promise<DirEntry[]>
+	): Promise<readonly DirEntry[]>
 
 	/**
 	 * Checks whether file or folder exists

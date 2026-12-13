@@ -1,7 +1,7 @@
 import { ResourceBrowseOptionArgs } from "../../../index"
 
 type ResourceHandlerArgs = {
-	readonly options?: ResourceBrowseOptionArgs[] // TODO Does meta need this?
+	readonly options?: readonly ResourceBrowseOptionArgs[] // TODO Does meta need this?
 }
 
 export default ResourceHandlerArgs

@@ -9,10 +9,10 @@ export default interface AppApi {
 }
 
 export interface AppPluginsApi {
-	getPluginStates(): PluginState[]
+	getPluginStates(): readonly PluginState[]
 	getMatchingHandlers(
 		condition: (handler: PublicHandler) => boolean,
-	): PublicHandler[]
+	): readonly PublicHandler[]
 	invokeCallbackOnHandler<T, R>(id: string, args: T): Promise<R>
 }
 

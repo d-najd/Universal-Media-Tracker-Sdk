@@ -10,7 +10,7 @@ type BaseResourceHandler<
 > = BaseHandler<T, R> & {
 	readonly name?: string
 	readonly resourceType?: ResourceType | string
-	readonly options?: ResourceBrowseOption[]
+	readonly options?: readonly ResourceBrowseOption[]
 }
 
 export default BaseResourceHandler

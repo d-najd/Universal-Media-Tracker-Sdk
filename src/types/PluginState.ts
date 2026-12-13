@@ -2,9 +2,18 @@ import PluginConfig from "./PluginConfig"
 
 type PluginState =
 	| (PluginConfig & {
+			/**
+			 * The state of the plugin, I.E whether its loaded or not.
+			 * This is not persisted, Same as {PluginConfig.status}
+			 *
+			 * loaded - In memory and loaded
+			 * stored-pending - In memory but not loaded (not enabled)
+			 * error - Not in memory, plugin errored during loading
+			 */
 			readonly loadedStatus: "loaded" | "stored-pending"
 			/**
-			 * Whether the plugin is enabled or disabled
+			 * Whether the plugin is enabled or disabled.
+			 * This is persisted
 			 */
 			readonly status: "enabled" | "disabled"
 			readonly url: string

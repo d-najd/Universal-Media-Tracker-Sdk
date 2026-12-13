@@ -5,5 +5,5 @@ export default interface PluginSpec {
 	readonly config: PluginConfig
 	readonly onLoad: () => Promise<void>
 	readonly onUnload: () => Promise<void>
-	readonly handlers: Handler[]
+	readonly handlers: readonly Handler[]
 }

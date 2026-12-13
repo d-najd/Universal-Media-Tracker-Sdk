@@ -1,7 +1,7 @@
 import ResourceType from "../ResourceType"
 
 type MetaPreview = {
-	readonly ids: string[]
+	readonly ids: readonly string[]
 	/**
 	 * content type should be retrieved from the mime type
 	 */

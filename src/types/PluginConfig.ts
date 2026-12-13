@@ -3,7 +3,7 @@ type PluginConfig = {
 	readonly name: string
 	readonly version: string
 	readonly logo: string
-   readonly priority?: string
+	readonly priority?: number
 }
 
 export default PluginConfig

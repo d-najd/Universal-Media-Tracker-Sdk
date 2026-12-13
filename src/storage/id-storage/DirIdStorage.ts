@@ -1,4 +1,3 @@
-import { group } from "node:console"
 import DirStorage from "../directory-storage/DirStorage"
 import DirStorageOptions from "../directory-storage/DirStorageOptions"
 import StoredData from "../StoredData"
@@ -25,7 +24,9 @@ export default class DirIdStorage implements IdStorage {
 		return inst
 	}
 
-	async list(options?: Partial<IdStorageOptions>): Promise<string[][]> {
+	async list(
+		options?: Partial<IdStorageOptions>,
+	): Promise<readonly string[][]> {
 		const optionsResolved = DirIdStorage.resolveOptions(options)
 		const idIndexMap = await this.safeReadIdIndexMap(optionsResolved)
 
@@ -93,7 +94,7 @@ export default class DirIdStorage implements IdStorage {
 	}
 
 	async write(
-		ids: string[],
+		ids: readonly string[],
 		data: StoredData,
 		options?: Partial<IdStorageOptions>,
 	): Promise<void> {
@@ -138,7 +139,7 @@ export default class DirIdStorage implements IdStorage {
 
 	async addAliases(
 		id: string,
-		ids: string[],
+		ids: readonly string[],
 		options?: Partial<IdStorageOptions>,
 	): Promise<void> {
 		if (ids.length === 0) return
@@ -174,7 +175,7 @@ export default class DirIdStorage implements IdStorage {
 
 	async removeAliases(
 		id: string,
-		ids: string[],
+		ids: readonly string[],
 		options?: Partial<IdStorageOptions>,
 	): Promise<void> {
 		if (ids.length === 0) return
@@ -297,7 +298,7 @@ export default class DirIdStorage implements IdStorage {
 	 * @returns [string, boolean] where the string is the docId, boolean true if the docId was created false if it was found in the ids
 	 */
 	private static resolveOrCreateDocId(
-		ids: string[],
+		ids: readonly string[],
 		options: Partial<IdStorageOptions>,
 		idIndexMap: Record<string, string>,
 	): [string, boolean] {
