@@ -169,7 +169,7 @@ export default class Plugin {
 		}
 	}
 
-	defineHandlerDecorator(handler: CreateDecoratorHandler): string {
+	defineDecoratorHandler(handler: CreateDecoratorHandler): string {
 		const type: HandlerType = "decorator"
 
 		const newHandler: Handler = {
