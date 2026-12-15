@@ -1,8 +1,8 @@
-import { Handler } from "../../../index"
+import { PublicHandler } from "../../../index"
 
 type HandlerDecoratorArgs = {
-   // Input handler
-	readonly handler: Handler
+	// Input handler
+	readonly handler: PublicHandler
 }
 
 export default HandlerDecoratorArgs
