@@ -10,10 +10,10 @@ import CreatePluginFactoryHandler from "./types/handler/plugin/factory/CreatePlu
 import AppApi from "./AppApi"
 import CreateScreenHandler from "./types/handler/ui/screen/CreateScreenHandler"
 import CreateMetaHandler from "./types/handler/media/meta/CreateMetaHandler"
-import CreateHandlerDecorator from "./types/handler/decorator/CreateHandlerDecorator"
 import HandlerType from "./types/handler/base/HandlerType"
-import HandlerDecoratorArgs from "./types/handler/decorator/HandlerDecoratorArgs"
-import HandlerDecoratorResponse from "./types/handler/decorator/HandlerDecoratorResponse"
+import DecoratorHandlerArgs from "./types/handler/decorator/DecoratorHandlerArgs"
+import DecoratorHandlerResponse from "./types/handler/decorator/DecoratorHandlerResponse"
+import CreateDecoratorHandler from "./types/handler/decorator/CreateDecoratorHandler"
 
 export default class Plugin {
 	readonly config: PluginConfig
@@ -56,7 +56,7 @@ export default class Plugin {
 			...handler,
 		}
 
-      this.setHandler(newHandler)
+		this.setHandler(newHandler)
 		return newHandler.id
 	}
 
@@ -70,7 +70,7 @@ export default class Plugin {
 			...handler,
 		}
 
-      this.setHandler(newHandler)
+		this.setHandler(newHandler)
 		return newHandler.id
 	}
 
@@ -145,15 +145,15 @@ export default class Plugin {
 		return this.defineHandler(newHandler)
 	}
 
-	// Should only be enabled in dev mode
-	private handlerDecoratorCallbackVerifier(
+	// TODO perhaps move to the app? and only in dev mode?
+	private decoratorHandlerCallbackVerifier(
 		callback: (
-			args: HandlerDecoratorArgs,
-		) => Promise<HandlerDecoratorResponse>,
-	): (args: HandlerDecoratorArgs) => Promise<HandlerDecoratorResponse> {
+			args: DecoratorHandlerArgs,
+		) => Promise<DecoratorHandlerResponse>,
+	): (args: DecoratorHandlerArgs) => Promise<DecoratorHandlerResponse> {
 		return async (
-			args: HandlerDecoratorArgs,
-		): Promise<HandlerDecoratorResponse> => {
+			args: DecoratorHandlerArgs,
+		): Promise<DecoratorHandlerResponse> => {
 			const result = await callback(args)
 
 			if (
@@ -169,14 +169,14 @@ export default class Plugin {
 		}
 	}
 
-	defineHandlerDecorator(handler: CreateHandlerDecorator): string {
+	defineHandlerDecorator(handler: CreateDecoratorHandler): string {
 		const type: HandlerType = "decorator"
 
 		const newHandler: Handler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
 			...handler,
 			type: type,
-			callback: this.handlerDecoratorCallbackVerifier(handler.callback),
+			callback: this.decoratorHandlerCallbackVerifier(handler.callback),
 		}
 
 		return this.defineHandler(newHandler)
@@ -196,13 +196,15 @@ export default class Plugin {
 		}
 	}
 
-   private setHandler(handler: Handler) {
-      const existingHandler = this.handlers.find(o => o.id === handler.id)
-      if (existingHandler) {
-         this.handlers[this.handlers.indexOf(existingHandler)] = handler
-         console.error(`OVERRIDING HANDLER WITH ID ${handler.id} FROM INSIDE THE SAME PLUGIN, THIS IS PROBABLY NOT INTENDED`)
-      }
-   }
+	private setHandler(handler: Handler) {
+		const existingHandler = this.handlers.find((o) => o.id === handler.id)
+		if (existingHandler) {
+			this.handlers[this.handlers.indexOf(existingHandler)] = handler
+			console.error(
+				`OVERRIDING HANDLER WITH ID ${handler.id} FROM INSIDE THE SAME PLUGIN, THIS IS PROBABLY NOT INTENDED`,
+			)
+		}
+	}
 
 	private onLoadCallback: () => Promise<void> = async () => {
 		this.loaded = true
