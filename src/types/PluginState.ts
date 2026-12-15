@@ -42,3 +42,5 @@ export type ErrorPluginState = {
 }
 
 type PluginState = SuccessPluginState | ErrorPluginState
+
+export default PluginState
