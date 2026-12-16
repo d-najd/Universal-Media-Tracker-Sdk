@@ -184,9 +184,9 @@ export default class Plugin {
 
 	// Used internally
 	private async getSpec(): Promise<PluginSpec> {
-		if (!this.loaded) {
-			await this.onLoadCallback()
-		}
+		// if (!this.loaded) {
+		// 	await this.onLoadCallback()
+		// }
 
 		return {
 			config: this.config,
@@ -198,11 +198,15 @@ export default class Plugin {
 
 	private setHandler(handler: Handler) {
 		const existingHandler = this.handlers.find((o) => o.id === handler.id)
+
+		// TODO only run in dev mode
 		if (existingHandler) {
 			this.handlers[this.handlers.indexOf(existingHandler)] = handler
 			console.error(
 				`OVERRIDING HANDLER WITH ID ${handler.id} FROM INSIDE THE SAME PLUGIN, THIS IS PROBABLY NOT INTENDED`,
 			)
+		} else {
+			this.handlers.push(handler)
 		}
 	}
 
