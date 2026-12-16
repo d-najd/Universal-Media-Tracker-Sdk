@@ -1,4 +1,4 @@
-import { PublicHandler } from "../../../index"
+import PublicHandler from "../base/PublicHandler"
 
 type DecoratorHandlerArgs = {
 	// Input handler

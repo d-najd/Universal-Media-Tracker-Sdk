@@ -1,9 +1,7 @@
-import {
-	CreateDecoratorHandler,
-	DecoratorHandlerArgs,
-	DecoratorHandlerResponse,
-	Handler,
-} from "../../../index"
+import Handler from "../base/Handler"
+import CreateDecoratorHandler from "./CreateDecoratorHandler"
+import DecoratorHandlerArgs from "./DecoratorHandlerArgs"
+import DecoratorHandlerResponse from "./DecoratorHandlerResponse"
 
 // TODO do this for all the types
 type DecoratorHandler<
