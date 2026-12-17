@@ -11,6 +11,9 @@ type CreateScreenHandler = Omit<
 	 */
 	readonly pattern: string
 
+	/**
+	 * Necessary since react forces callback to be non-sync
+	 */
 	readonly callback: (args: ScreenHandlerArgs) => ScreenHandlerResponse
 }
 

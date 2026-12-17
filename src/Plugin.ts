@@ -1,6 +1,5 @@
 import PluginConfig from "./types/PluginConfig"
 import Handler from "./types/handler/base/Handler"
-import ResourceHandler from "./types/handler/media/ResourceHandler"
 import CreateCatalogHandler from "./types/handler/media/catalog/CreateCatalogHandler"
 import PluginSpec from "./types/PluginSpec"
 import CreateResourceHandler from "./types/handler/media/CreateResourceHandler"
@@ -15,6 +14,7 @@ import DecoratorHandlerArgs from "./types/handler/decorator/DecoratorHandlerArgs
 import DecoratorHandlerResponse from "./types/handler/decorator/DecoratorHandlerResponse"
 import CreateDecoratorHandler from "./types/handler/decorator/CreateDecoratorHandler"
 
+// TODO add generator for metadata.json, file which will contain metadata on the current plugin and make it required to load plugins
 export default class Plugin {
 	readonly config: PluginConfig
 	app: AppApi = {} as any // Stub, set before onLoad
@@ -35,6 +35,10 @@ export default class Plugin {
 	 */
 	onLoad(callback: () => Promise<void>) {
 		this.onLoadCallback = async () => {
+			if (this.loaded) {
+				console.warn(`Plugin ${this.config.id} is already loaded`)
+				return
+			}
 			await callback()
 			this.loaded = true
 		}
@@ -45,11 +49,18 @@ export default class Plugin {
 	 */
 	onUnload(callback: () => Promise<void>) {
 		this.onUnloadCallback = async () => {
+			if (!this.loaded) {
+				console.warn(`Plugin ${this.config.id} is already unloaded`)
+				return
+			}
 			await callback()
 			this.loaded = false
 		}
 	}
 
+	/**
+	 * Type not defined
+	 */
 	defineHandler(handler: CreateHandler): string {
 		const newHandler: Handler = {
 			id: `${this.config.id}-custom-${this.counter++}`,
@@ -62,11 +73,13 @@ export default class Plugin {
 
 	/**
 	 * @see Handler
+	 * Type not defined
 	 */
 	defineResourceHandler(handler: CreateResourceHandler): string {
-		const newHandler: ResourceHandler = {
+		const newHandler: Handler = {
 			id: `${this.config.id}-custom-resource-${this.counter++}`,
 			name: `${this.config.name}`,
+			options: [],
 			...handler,
 		}
 
@@ -80,7 +93,7 @@ export default class Plugin {
 	defineCatalogHandler(handler: CreateCatalogHandler): string {
 		const type: HandlerType = "catalog"
 
-		const newHandler: ResourceHandler = {
+		const newHandler: CreateResourceHandler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
 			name: `${this.config.name}`,
 			...handler,
@@ -96,7 +109,7 @@ export default class Plugin {
 	defineMetaHandler(handler: CreateMetaHandler): string {
 		const type: HandlerType = "meta"
 
-		const newHandler: ResourceHandler = {
+		const newHandler: CreateResourceHandler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
 			name: `${this.config.name}`,
 			...handler,
@@ -145,7 +158,7 @@ export default class Plugin {
 		return this.defineHandler(newHandler)
 	}
 
-	// TODO perhaps move to the app? and only in dev mode?
+	// TODO perhaps move to the app? and only in dev mode? perhaps as handler?
 	private decoratorHandlerCallbackVerifier(
 		callback: (
 			args: DecoratorHandlerArgs,
