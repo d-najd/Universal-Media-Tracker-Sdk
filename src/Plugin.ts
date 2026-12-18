@@ -158,7 +158,7 @@ export default class Plugin {
 		return this.defineHandler(newHandler)
 	}
 
-	// TODO perhaps move to the app? and only in dev mode? perhaps as handler?
+	// TODO perhaps move to the app? and only in dev mode? perhaps as decorator?
 	private decoratorHandlerCallbackVerifier(
 		callback: (
 			args: DecoratorHandlerArgs,
@@ -197,10 +197,6 @@ export default class Plugin {
 
 	// Used internally
 	private async getSpec(): Promise<PluginSpec> {
-		// if (!this.loaded) {
-		// 	await this.onLoadCallback()
-		// }
-
 		return {
 			config: this.config,
 			handlers: this.handlers,
@@ -211,8 +207,6 @@ export default class Plugin {
 
 	private setHandler(handler: Handler) {
 		const existingHandler = this.handlers.find((o) => o.id === handler.id)
-
-		// TODO only run in dev mode
 		if (existingHandler) {
 			this.handlers[this.handlers.indexOf(existingHandler)] = handler
 			console.error(
