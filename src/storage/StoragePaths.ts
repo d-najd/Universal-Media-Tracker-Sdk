@@ -3,8 +3,7 @@ export const pluginsManifestFileName = "manifest.json"
 export const pluginLocalConfigFileName = "config.json"
 export const pluginBundleFileName = "index.js"
 
-export const pluginDirPath = (pluginId: string) =>
-	`${pluginsDir}/${pluginId}`
+export const pluginDirPath = (pluginId: string) => `${pluginsDir}/${pluginId}`
 
 export const pluginLocalConfigFilePath = (pluginId: string) =>
 	`${pluginDirPath(pluginId)}/${pluginLocalConfigFileName}`

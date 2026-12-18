@@ -10,8 +10,6 @@ import AppApi from "./AppApi"
 import CreateScreenHandler from "./types/handler/ui/screen/CreateScreenHandler"
 import CreateMetaHandler from "./types/handler/media/meta/CreateMetaHandler"
 import HandlerType from "./types/handler/base/HandlerType"
-import DecoratorHandlerArgs from "./types/handler/decorator/DecoratorHandlerArgs"
-import DecoratorHandlerResponse from "./types/handler/decorator/DecoratorHandlerResponse"
 import CreateDecoratorHandler from "./types/handler/decorator/CreateDecoratorHandler"
 
 // TODO add generator for metadata.json, file which will contain metadata on the current plugin and make it required to load plugins
@@ -158,30 +156,6 @@ export default class Plugin {
 		return this.defineHandler(newHandler)
 	}
 
-	// TODO perhaps move to the app? and only in dev mode? perhaps as decorator?
-	private decoratorHandlerCallbackVerifier(
-		callback: (
-			args: DecoratorHandlerArgs,
-		) => Promise<DecoratorHandlerResponse>,
-	): (args: DecoratorHandlerArgs) => Promise<DecoratorHandlerResponse> {
-		return async (
-			args: DecoratorHandlerArgs,
-		): Promise<DecoratorHandlerResponse> => {
-			const result = await callback(args)
-
-			if (
-				result.handler.id !== args.handler.id ||
-				result.handler.type !== args.handler.type
-			) {
-				throw new Error(
-					`Handler decorator returned invalid result, undecorated with id ${args.handler.id} and type ${args.handler.type} decorated to id ${result.handler.id} and type ${result.handler.type}`,
-				)
-			}
-
-			return result
-		}
-	}
-
 	defineDecoratorHandler(handler: CreateDecoratorHandler): string {
 		const type: HandlerType = "decorator"
 
@@ -189,7 +163,6 @@ export default class Plugin {
 			id: `${this.config.id}-${type}-${this.counter++}`,
 			...handler,
 			type: type,
-			callback: this.decoratorHandlerCallbackVerifier(handler.callback),
 		}
 
 		return this.defineHandler(newHandler)

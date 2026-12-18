@@ -1,3 +1,4 @@
+import MaybePromise from "../../MaybePromise"
 import HandlerType from "./HandlerType"
 
 /**
@@ -7,7 +8,7 @@ import HandlerType from "./HandlerType"
 type BaseHandler<T = any, R = any> = {
 	readonly id?: string
 	readonly type?: HandlerType | string
-	readonly callback: (args: T) => Promise<R>
+	readonly callback: (args: T) => MaybePromise<R>
 }
 
 export default BaseHandler

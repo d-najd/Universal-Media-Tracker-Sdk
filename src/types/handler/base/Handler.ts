@@ -18,7 +18,6 @@ import HandlerType from "./HandlerType"
 type Handler<T = any, R = any> = BaseHandler<T, R> & {
 	readonly id: string
 	readonly type: HandlerType | string
-	readonly callback: (args: T) => Promise<R>
 }
 
 export default Handler
