@@ -6,6 +6,8 @@ import PluginState from "./types/PluginState"
 export default interface AppApi {
 	plugin: AppPluginsApi
 	storage: StorageApi
+
+	isDev: boolean
 }
 
 export interface AppPluginsApi {
