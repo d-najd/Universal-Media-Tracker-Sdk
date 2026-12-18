@@ -26,4 +26,10 @@ export interface StorageApi {
 	 * ID-based storage for media entities with multiple aliases.
 	 */
 	media: IdStorage
+
+	factory: StorageFactoryApi
+}
+
+export interface StorageFactoryApi {
+	createDirIdStorage(storage: DirStorage, name: string): Promise<IdStorage>
 }
