@@ -9,8 +9,8 @@ import CreatePluginFactoryHandler from "./types/handler/plugin/factory/CreatePlu
 import AppApi from "./AppApi"
 import CreateScreenHandler from "./types/handler/ui/screen/CreateScreenHandler"
 import CreateMetaHandler from "./types/handler/media/meta/CreateMetaHandler"
-import HandlerType from "./types/handler/base/HandlerType"
 import CreateDecoratorHandler from "./types/handler/decorator/CreateDecoratorHandler"
+import { HandlerType } from "./types/handler/base/HandlerType"
 
 // TODO add generator for metadata.json, file which will contain metadata on the current plugin and make it required to load plugins
 export default class Plugin {
@@ -89,7 +89,7 @@ export default class Plugin {
 	 * @see defineResourceHandler
 	 */
 	defineCatalogHandler(handler: CreateCatalogHandler): string {
-		const type: HandlerType = "catalog"
+		const type = HandlerType.Catalog
 
 		const newHandler: CreateResourceHandler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
@@ -105,7 +105,7 @@ export default class Plugin {
 	 * @see defineResourceHandler
 	 */
 	defineMetaHandler(handler: CreateMetaHandler): string {
-		const type: HandlerType = "meta"
+		const type: HandlerType = HandlerType.Meta
 
 		const newHandler: CreateResourceHandler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
@@ -118,7 +118,7 @@ export default class Plugin {
 	}
 
 	definePluginSourceHandler(handler: CreatePluginSourceHandler): string {
-		const type: HandlerType = "plugin-source"
+		const type: HandlerType = HandlerType.PluginSource
 
 		const newHandler: Handler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
@@ -130,7 +130,7 @@ export default class Plugin {
 	}
 
 	definePluginFactoryHandler(handler: CreatePluginFactoryHandler): string {
-		const type: HandlerType = "plugin-factory"
+		const type: HandlerType = HandlerType.PluginFactory
 
 		const newHandler: Handler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
@@ -142,7 +142,7 @@ export default class Plugin {
 	}
 
 	defineScreenHandler(handler: CreateScreenHandler): string {
-		const type: HandlerType = "ui-screen"
+		const type: HandlerType = HandlerType.UiScreen
 
 		const newHandler: Handler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
@@ -157,7 +157,7 @@ export default class Plugin {
 	}
 
 	defineDecoratorHandler(handler: CreateDecoratorHandler): string {
-		const type: HandlerType = "decorator"
+		const type: HandlerType = HandlerType.Decorator
 
 		const newHandler: Handler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,

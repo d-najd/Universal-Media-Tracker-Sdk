@@ -1,9 +1,10 @@
-type HandlerType =
-	| "catalog"
-	| "meta"
-	| "plugin-source"
-	| "plugin-factory"
-	| "ui-screen"
-	| "decorator"
+export const HandlerType = {
+	Catalog: "catalog",
+	Meta: "meta",
+	PluginSource: "plugin-source",
+	PluginFactory: "plugin-factory",
+	UiScreen: "ui-screen",
+	Decorator: "decorator",
+} as const
 
-export default HandlerType
+export type HandlerType = (typeof HandlerType)[keyof typeof HandlerType]

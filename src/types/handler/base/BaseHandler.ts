@@ -1,5 +1,5 @@
 import MaybePromise from "../../MaybePromise"
-import HandlerType from "./HandlerType"
+import { HandlerType } from "./HandlerType"
 
 /**
  * Less strict version because helper scripts define default type and id

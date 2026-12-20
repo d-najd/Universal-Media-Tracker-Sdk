@@ -2,7 +2,7 @@ import BaseResourceHandler from "./BaseResourceHandler"
 import ResourceType from "./ResourceType"
 import ResourceHandlerArgs from "./ResourceHandlerArgs"
 import ResourceHandlerResponse from "./ResourceHandlerResponse"
-import HandlerType from "../base/HandlerType"
+import { HandlerType } from "../base/HandlerType"
 
 type CreateResourceHandler<
 	T extends ResourceHandlerArgs = ResourceHandlerArgs,
