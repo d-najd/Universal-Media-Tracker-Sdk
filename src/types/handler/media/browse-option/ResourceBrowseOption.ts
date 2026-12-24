@@ -28,7 +28,7 @@ type ResourceBrowseOption = {
 	/**
 	 * Used if there are multiple options, to define which they are, like [action, adventure, drama]
 	 */
-	readonly options?: string[]
+	readonly options?: readonly string[]
 	/**
 	 * @default false
 	 */

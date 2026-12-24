@@ -1,6 +1,5 @@
 import PluginConfig from "./types/PluginConfig"
 import Handler from "./types/handler/base/Handler"
-import ResourceHandler from "./types/handler/media/ResourceHandler"
 import CreateCatalogHandler from "./types/handler/media/catalog/CreateCatalogHandler"
 import PluginSpec from "./types/PluginSpec"
 import CreateResourceHandler from "./types/handler/media/CreateResourceHandler"
@@ -10,14 +9,17 @@ import CreatePluginFactoryHandler from "./types/handler/plugin/factory/CreatePlu
 import AppApi from "./AppApi"
 import CreateScreenHandler from "./types/handler/ui/screen/CreateScreenHandler"
 import CreateMetaHandler from "./types/handler/media/meta/CreateMetaHandler"
+import CreateDecoratorHandler from "./types/handler/decorator/CreateDecoratorHandler"
+import { HandlerType } from "./types/handler/base/HandlerType"
 
+// TODO add generator for metadata.json, file which will contain metadata on the current plugin and make it required to load plugins
 export default class Plugin {
 	readonly config: PluginConfig
 	app: AppApi = {} as any // Stub, set before onLoad
 	/**
 	 * key is the handler id
 	 */
-	protected handlers = new Map<string, Handler>()
+	private handlers: Handler[] = []
 
 	private counter = 0
 	private loaded = false
@@ -31,6 +33,10 @@ export default class Plugin {
 	 */
 	onLoad(callback: () => Promise<void>) {
 		this.onLoadCallback = async () => {
+			if (this.loaded) {
+				console.warn(`Plugin ${this.config.id} is already loaded`)
+				return
+			}
 			await callback()
 			this.loaded = true
 		}
@@ -41,32 +47,41 @@ export default class Plugin {
 	 */
 	onUnload(callback: () => Promise<void>) {
 		this.onUnloadCallback = async () => {
+			if (!this.loaded) {
+				console.warn(`Plugin ${this.config.id} is already unloaded`)
+				return
+			}
 			await callback()
 			this.loaded = false
 		}
 	}
 
+	/**
+	 * Type not defined
+	 */
 	defineHandler(handler: CreateHandler): string {
 		const newHandler: Handler = {
 			id: `${this.config.id}-custom-${this.counter++}`,
 			...handler,
 		}
 
-		this.handlers.set(newHandler.id, newHandler)
+		this.setHandler(newHandler)
 		return newHandler.id
 	}
 
 	/**
 	 * @see Handler
+	 * Type not defined
 	 */
 	defineResourceHandler(handler: CreateResourceHandler): string {
-		const newHandler: ResourceHandler = {
+		const newHandler: Handler = {
 			id: `${this.config.id}-custom-resource-${this.counter++}`,
 			name: `${this.config.name}`,
+			options: [],
 			...handler,
 		}
 
-		this.handlers.set(newHandler.id, newHandler)
+		this.setHandler(newHandler)
 		return newHandler.id
 	}
 
@@ -74,11 +89,13 @@ export default class Plugin {
 	 * @see defineResourceHandler
 	 */
 	defineCatalogHandler(handler: CreateCatalogHandler): string {
-		const newHandler: ResourceHandler = {
-			id: `${this.config.id}-catalog-${this.counter++}`,
+		const type = HandlerType.Catalog
+
+		const newHandler: CreateResourceHandler = {
+			id: `${this.config.id}-${type}-${this.counter++}`,
 			name: `${this.config.name}`,
 			...handler,
-			type: "catalog-request",
+			type: type,
 		}
 
 		return this.defineResourceHandler(newHandler)
@@ -88,41 +105,49 @@ export default class Plugin {
 	 * @see defineResourceHandler
 	 */
 	defineMetaHandler(handler: CreateMetaHandler): string {
-		const newHandler: ResourceHandler = {
-			id: `${this.config.id}-meta-${this.counter++}`,
+		const type: HandlerType = HandlerType.Meta
+
+		const newHandler: CreateResourceHandler = {
+			id: `${this.config.id}-${type}-${this.counter++}`,
 			name: `${this.config.name}`,
 			...handler,
-			type: "meta-request",
+			type: type,
 		}
 
 		return this.defineResourceHandler(newHandler)
 	}
 
 	definePluginSourceHandler(handler: CreatePluginSourceHandler): string {
+		const type: HandlerType = HandlerType.PluginSource
+
 		const newHandler: Handler = {
-			id: `${this.config.id}-plugin-source-${this.counter++}`,
+			id: `${this.config.id}-${type}-${this.counter++}`,
 			...handler,
-			type: "plugin-source",
+			type: type,
 		}
 
 		return this.defineHandler(newHandler)
 	}
 
 	definePluginFactoryHandler(handler: CreatePluginFactoryHandler): string {
+		const type: HandlerType = HandlerType.PluginFactory
+
 		const newHandler: Handler = {
-			id: `${this.config.id}-plugin-factory-${this.counter++}`,
+			id: `${this.config.id}-${type}-${this.counter++}`,
 			...handler,
-			type: "plugin-factory",
+			type: type,
 		}
 
 		return this.defineHandler(newHandler)
 	}
 
 	defineScreenHandler(handler: CreateScreenHandler): string {
+		const type: HandlerType = HandlerType.UiScreen
+
 		const newHandler: Handler = {
-			id: `${this.config.id}-ui-screen-${this.counter++}`,
+			id: `${this.config.id}-${type}-${this.counter++}`,
 			...handler,
-			type: "ui-screen",
+			type: type,
 			callback: handler.callback as unknown as (
 				args: any,
 			) => Promise<any>,
@@ -131,17 +156,37 @@ export default class Plugin {
 		return this.defineHandler(newHandler)
 	}
 
-	// Used internally
-	private async getSpec(): Promise<PluginSpec> {
-		if (!this.loaded) {
-			await this.onLoadCallback()
+	defineDecoratorHandler(handler: CreateDecoratorHandler): string {
+		const type: HandlerType = HandlerType.Decorator
+
+		const newHandler: Handler = {
+			id: `${this.config.id}-${type}-${this.counter++}`,
+			...handler,
+			type: type,
 		}
 
+		return this.defineHandler(newHandler)
+	}
+
+	// Used internally
+	private async getSpec(): Promise<PluginSpec> {
 		return {
 			config: this.config,
 			handlers: this.handlers,
 			onLoad: this.onLoadCallback,
 			onUnload: this.onUnloadCallback,
+		}
+	}
+
+	private setHandler(handler: Handler) {
+		const existingHandler = this.handlers.find((o) => o.id === handler.id)
+		if (existingHandler) {
+			this.handlers[this.handlers.indexOf(existingHandler)] = handler
+			console.error(
+				`OVERRIDING HANDLER WITH ID ${handler.id} FROM INSIDE THE SAME PLUGIN, THIS IS PROBABLY NOT INTENDED`,
+			)
+		} else {
+			this.handlers.push(handler)
 		}
 	}
 

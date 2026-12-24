@@ -9,10 +9,10 @@ type ResourceBrowseOptionArgs = {
 	readonly input:
 		| string
 		| number
-		| string[]
+		| readonly string[]
 		| ("asc" | "desc")
 		| TriState
-		| TriState[]
+		| readonly TriState[]
 }
 
 export default ResourceBrowseOptionArgs

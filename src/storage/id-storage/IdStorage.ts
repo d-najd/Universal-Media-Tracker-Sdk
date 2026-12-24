@@ -11,7 +11,7 @@ export default interface IdStorage {
 	 * Returns a list of all stored entries, grouped by their aliases.
 	 * Useful for building a UI library view without showing duplicate aliases.
 	 */
-	list(options?: Partial<IdStorageOptions>): Promise<string[][]>
+	list(options?: Partial<IdStorageOptions>): Promise<readonly string[][]>
 
 	/**
 	 * Checks if an entry exists without loading its raw data into memory.
@@ -62,7 +62,7 @@ export default interface IdStorage {
 	 * @throws Error if any of the IDs have an invalid format.
 	 */
 	write(
-		ids: string[],
+		ids: readonly string[],
 		data: StoredData,
 		options?: Partial<IdStorageOptions>,
 	): Promise<void>
@@ -94,7 +94,7 @@ export default interface IdStorage {
 	 */
 	addAliases(
 		id: string,
-		ids: string[],
+		ids: readonly string[],
 		options?: Partial<IdStorageOptions>,
 	): Promise<void>
 
@@ -111,7 +111,7 @@ export default interface IdStorage {
 	 */
 	removeAliases(
 		id: string,
-		ids: string[],
+		ids: readonly string[],
 		options?: Partial<IdStorageOptions>,
 	): Promise<void>
 

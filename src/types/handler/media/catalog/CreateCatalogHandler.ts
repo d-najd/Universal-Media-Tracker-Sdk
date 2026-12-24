@@ -2,7 +2,7 @@ import BaseResourceHandler from "../BaseResourceHandler"
 import CatalogHandlerArgs from "./CatalogHandlerArgs"
 import CatalogHandlerResponse from "./CatalogHandlerResponse"
 import ResourceType from "../ResourceType"
-import { MetaPreview } from "../../../../index"
+import MetaPreview from "./MetaPreview"
 
 type CreateCatalogHandler<R extends MetaPreview = MetaPreview> =
 	BaseResourceHandler<CatalogHandlerArgs, CatalogHandlerResponse<R>> & {
