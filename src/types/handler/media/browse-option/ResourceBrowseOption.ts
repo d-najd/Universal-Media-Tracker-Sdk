@@ -3,6 +3,8 @@ import ResourceBrowseOptionDefaults from "./ResourceBrowseOptionDefaults"
 /**
  * @see ResourceBrowseOptionDefaults
  * @see ResourceBrowseOptionArgs
+ *
+ * Used in the handler to define which options exist for the current handler
  */
 type ResourceBrowseOption = {
 	readonly name: ResourceBrowseOptionDefaults | string
