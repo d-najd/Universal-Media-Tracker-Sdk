@@ -1,8 +1,8 @@
 /**
  * The raw payload of a storage entry.
  *
- * `string` for text and JSON; `Uint8Array` for binary (images, video chunks).
+ * `string` for text; `Uint8Array` for binary (images, video chunks); object for JSON objects
  */
-type StoredData = string | Uint8Array
+type StoredData = string | Uint8Array | object
 
 export default StoredData
