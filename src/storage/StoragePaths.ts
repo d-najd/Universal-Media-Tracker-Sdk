@@ -13,3 +13,14 @@ export const pluginBundleFilePath = (pluginId: string) =>
 
 export const pluginsManifestFilePath = () =>
 	`${pluginsDir}/${pluginsManifestFileName}`
+
+export const mediaDir = "media"
+export const catalogDir = "catalog"
+
+export const catalogDirPath = (handlerId: string): string => {
+	return `${mediaDir}/${catalogDir}/${handlerId}`
+}
+
+export const catalogStateFilePath = (handlerId: string): string => {
+	return `${catalogDirPath(handlerId)}/state.json`
+}
