@@ -77,7 +77,6 @@ export default class Plugin {
 		const newHandler: Handler = {
 			id: `${this.config.id}-custom-resource-${this.counter++}`,
 			name: `${this.config.name}`,
-			options: [],
 			...handler,
 		}
 
@@ -94,6 +93,7 @@ export default class Plugin {
 		const newHandler: CreateResourceHandler = {
 			id: `${this.config.id}-${type}-${this.counter++}`,
 			name: `${this.config.name}`,
+			options: [],
 			...handler,
 			type: type,
 		}

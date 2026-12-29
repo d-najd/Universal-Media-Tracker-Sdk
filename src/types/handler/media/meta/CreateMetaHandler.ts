@@ -2,9 +2,9 @@ import BaseResourceHandler from "../BaseResourceHandler"
 import ResourceType from "../ResourceType"
 import MetaHandlerArgs from "./MetaHandlerArgs"
 import MetaHandlerResponse from "./MetaHandlerResponse"
-import Meta from "./Meta"
+import CreateMeta from "./CreateMeta"
 
-type CreateMetaHandler<R extends Meta = Meta> = BaseResourceHandler<
+type CreateMetaHandler<R extends CreateMeta = CreateMeta> = BaseResourceHandler<
 	MetaHandlerArgs,
 	MetaHandlerResponse<R>
 > & {
